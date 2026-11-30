@@ -45,19 +45,45 @@ env/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.venv/
 
-# ===== results/：只放汇总表与图 =====
-results/**/*.csv
-!results/**/metrics.csv
-!results/**/ranking.csv
-!results/**/summary_*.csv
-!results/**/metrics_w50_100.csv
-!results/**/comparison_w50_100.csv
+# ===== GROMACS/results/：只放汇总表与图 =====
+GROMACS/results/**/*.csv
+!GROMACS/results/**/metrics.csv
+!GROMACS/results/**/ranking.csv
+!GROMACS/results/**/summary_*.csv
+!GROMACS/results/**/metrics_w50_100.csv
+!GROMACS/results/**/comparison_w50_100.csv
 
-# ===== data/：默认整体不入库（晶体数据未发表，论文发表后再放）=====
+# ===== GROMACS/data/：默认整体不入库（晶体数据未发表） =====
 # 解禁：删掉下面这块，或按文件逐条放行
-data/**
-!data/README.md
-!data/.gitkeep
-!data/structures/.gitkeep
-!data/trajectories/.gitkeep
+GROMACS/data/**
+!GROMACS/data/README.md
+!GROMACS/data/.gitkeep
+!GROMACS/data/structures/.gitkeep
+!GROMACS/data/trajectories/.gitkeep
+
+# ===== ALASCAN/：能量计算产物与本地结果一律不入库 =====
+ALASCAN/scan_output/
+ALASCAN/bm_*/
+ALASCAN/stab_*/
+ALASCAN/results/
+ALASCAN/private_unpublished/
+ALASCAN/ddg_*.xml
+ALASCAN/score_*.sc
+*.fxout
+molecules/
+rotabase.txt
+
+# 本地配置与密钥
+alascan_cfg.json
+.env
+*.pem
+*.key
+id_*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
