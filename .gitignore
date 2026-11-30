@@ -63,6 +63,9 @@ GROMACS/data/**
 !GROMACS/data/structures/.gitkeep
 !GROMACS/data/trajectories/.gitkeep
 
+# 真正的校准值不入库，只提交模板 analysis.example.ini
+GROMACS/analysis.ini
+
 # ===== ALASCAN/：能量计算产物与本地结果一律不入库 =====
 ALASCAN/scan_output/
 ALASCAN/bm_*/
