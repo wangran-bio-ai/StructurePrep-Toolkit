@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # GROMACS · 蛋白–多肽复合物 MD 全流程
 
@@ -7,7 +7,7 @@
 [![GROMACS](https://img.shields.io/badge/GROMACS-2024.4-orange.svg)](https://www.gromacs.org/)
 [![force field](https://img.shields.io/badge/ff-amber99sb--ildn%20%7C%20GAFF2-3c8d3c.svg)]()
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](https://www.python.org/)
-[![license](https://img.shields.io/badge/license-see%20LICENSING-lightgrey.svg)](LICENSING.md)
+[![license](https://img.shields.io/badge/license-see%20LICENSING-lightgrey.svg)](../LICENSING.md)
 
 <p align="center">
   <img src="results/figs/contacts_compare_6variants-v2.png" width="860">
@@ -248,7 +248,7 @@ python3 scripts/report_agent.py --out REPORT.md
 ## 许可与商业使用
 
 本仓库为**评估版**：可自由用于学术研究与非商业验证。
-**商业使用、二次分发、或以本工具提供服务需另行授权**——详见 [`LICENSING.md`](LICENSING.md)。
+**商业使用、二次分发、或以本工具提供服务需另行授权**——详见 [`LICENSING.md`](../LICENSING.md)。
 
 需要特别说明的**上游许可证约束**（与是否开源无关，属法律强制）：
 
