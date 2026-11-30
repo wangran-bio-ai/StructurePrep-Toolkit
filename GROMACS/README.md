@@ -226,12 +226,12 @@ python3 scripts/report_agent.py --out REPORT.md
 │                     amber_decomp / aromatic_cage / report_agent /
 │                     hbond_geometric / install_gromacs{,_cuda}.sh
 └── results/          汇总表、图与结果 PPT（不含原始数据）
-│   ├── metrics_w50_100.csv      六变体完整指标（50–100 ns）
-│   ├── comparison_w50_100.csv   相对 WT 的变化
-│   ├── summary_mmpbsa.csv       MM/GBSA 汇总
-│   ├── summary_decomp_*.csv     逐残基能量分解
-│   ├── MD_results_summary.pptx  8 页结果汇报
-│   └── figs/                    5 张结果图（均含六个变体）
+    ├── metrics_w50_100.csv      六变体完整指标（50–100 ns）
+    ├── comparison_w50_100.csv   相对 WT 的变化
+    ├── summary_mmpbsa.csv       MM/GBSA 汇总
+    ├── summary_decomp_*.csv     逐残基能量分解
+    ├── MD_results_summary.pptx  8 页结果汇报
+    └── figs/                    5 张结果图（均含六个变体）
 ```
 
 ---
