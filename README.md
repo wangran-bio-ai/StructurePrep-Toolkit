@@ -1,6 +1,6 @@
 # StructurePrep-Toolkit
 
-**结构生物学 / 分子模拟的计算工具集**：一条做分子动力学的完整流水线，加一个做界面扫描的智能体。
+**结构生物学 / 分子模拟的计算工具集**：一个界面扫描智能体，一条分子动力学的完整流水线。
 
 两个子项目各自独立，共用同一套数据纪律——**代码进仓库，未发表数据不进**。
 
@@ -10,26 +10,8 @@
 
 | 目录 | 做什么 | 一句话 |
 |---|---|---|
-| **[GROMACS/](GROMACS/)** | 蛋白–多肽复合物的 MD 全流程 | 从晶体结构到界面分析，五阶段、每阶段有通过判据 |
 | **[ALASCAN/](ALASCAN/)** | 界面丙氨酸 / 饱和扫描 | FoldX + Rosetta 双引擎，专门处理"含配体"这件事 |
-
----
-
-## GROMACS/ — 分子动力学全流程
-
-```
-01 结构准备 → 02 配体参数化 → 03 体系搭建 → 04 平衡与生产 → 05 界面分析
-```
-
-解决的是做蛋白–多肽 MD 时真正卡人的三件事：
-
-1. **配体参数化**：共价修饰的肽（如生物素化赖氨酸）拆成"蛋白 + 小分子"就再也连不回去；ACPYPE 也不会替你猜键级。
-2. **体系与环境的坑**：盒子选错白装 40% 的水；换台机器 `gmx` 直接 `Illegal instruction`；续跑时 `-nsteps` 是累加而非绝对值。
-3. **结果怎么读**：接触数掉了 17% 到底算"结合变弱"还是"换了个姿态"？MM/GBSA 给出 −2 kcal/mol 能不能写进论文？
-
-每个阶段都有明确的通过判据，并且把"什么能说、什么不能说"写进文档。
-
-**[→ 进入 GROMACS/](GROMACS/)**
+| **[GROMACS/](GROMACS/)** | 蛋白–多肽复合物的 MD 全流程 | 从晶体结构到界面分析，五阶段、每阶段有通过判据 |
 
 ---
 
@@ -51,6 +33,24 @@ ALASCAN 把流程拆成四道关卡，每道只放它能负责的信息过去：
 
 ---
 
+## GROMACS/ — 分子动力学全流程
+
+```
+01 结构准备 → 02 配体参数化 → 03 体系搭建 → 04 平衡与生产 → 05 界面分析
+```
+
+解决的是做蛋白–多肽 MD 时真正卡人的三件事：
+
+1. **配体参数化**：共价修饰的肽（如生物素化赖氨酸）拆成"蛋白 + 小分子"就再也连不回去；ACPYPE 也不会替你猜键级。
+2. **体系与环境的坑**：盒子选错白装 40% 的水；换台机器 `gmx` 直接 `Illegal instruction`；续跑时 `-nsteps` 是累加而非绝对值。
+3. **结果怎么读**：接触数掉了 17% 到底算"结合变弱"还是"换了个姿态"？MM/GBSA 给出 −2 kcal/mol 能不能写进论文？
+
+每个阶段都有明确的通过判据，并且把"什么能说、什么不能说"写进文档。
+
+**[→ 进入 GROMACS/](GROMACS/)**
+
+---
+
 ## 数据纪律
 
 | | 是否入库 |
@@ -69,8 +69,8 @@ ALASCAN 把流程拆成四道关卡，每道只放它能负责的信息过去：
 
 两个子项目依赖不同，各自目录下有 `requirements.txt`：
 
-- [GROMACS/requirements.txt](GROMACS/requirements.txt) — numpy / pandas / matplotlib + GROMACS + AmberTools
 - [ALASCAN/requirements.txt](ALASCAN/requirements.txt) — pandas / numpy / matplotlib + FoldX + Rosetta + pyfoldx
+- [GROMACS/requirements.txt](GROMACS/requirements.txt) — numpy / pandas / matplotlib + GROMACS + AmberTools
 
 FoldX 与 Rosetta 的许可证各自独立，本仓库**不打包**任何二进制。
 
@@ -87,7 +87,7 @@ FoldX 与 Rosetta 的许可证各自独立，本仓库**不打包**任何二进�
 
 ## 引用
 
-- GROMACS — Abraham et al., *SoftwareX* 2015
-- ACPYPE — Sousa da Silva & Vranken, *BMC Res. Notes* 2012
 - FoldX — Schymkowitz et al., *Nucleic Acids Res.* 2005
 - Rosetta — Leman et al., *Nat Methods* 2020
+- GROMACS — Abraham et al., *SoftwareX* 2015
+- ACPYPE — Sousa da Silva & Vranken, *BMC Res. Notes* 2012
