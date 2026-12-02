@@ -230,11 +230,10 @@ python3 scripts/report_agent.py --out REPORT.md
 ├── data/             ★ 空占位：晶体结构与轨迹未发表，默认不入库（见 data/README.md）
 ├── docs/             方法学与指标判读（metrics_guide.md、REPORT.md）
 ├── pipeline/         五阶段入口脚本（01→05）
+├── RUN.md            两段 run 手册：参数化 / MD 的逐步命令与判据
 ├── notebooks/        全细节实操版本（推荐照着跑）
 │   ├── Y262A生物素化多肽_MD参数化_ACPYPE.ipynb  E0→E4 参数化（VARIANT 切变体）
-│   ├── M3-M8_MD体系搭建接续_通用.ipynb       M3→M8 体系搭建（VARIANT 切变体）
-│   ├── RUN.md                               两段 run 手册（参数化 / MD 逐步命令 + 判据）
-│   └── Analysis_notebook/  Contacts / MMGBSA / MD_metrics_{WT,Y262A,W282A,single}
+│   └── M3-M8_MD体系搭建接续_通用.ipynb       M3→M8 体系搭建（VARIANT 切变体）
 ├── scripts/          analysis_agent / contacts_agent / mmpbsa_agent /
 │                     amber_decomp / aromatic_cage / report_agent /
 │                     hbond_geometric / install_gromacs{,_cuda}.sh
