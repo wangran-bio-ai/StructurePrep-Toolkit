@@ -1,6 +1,6 @@
 # StructurePrep-Toolkit
 
-**结构生物学 / 分子模拟的计算工具集**：一个界面扫描智能体，一条分子动力学的完整流水线。
+**结构生物学 / 分子模拟的计算工具集**：一组界面扫描的 FoldX / Rosetta notebook，一条分子动力学的完整流水线。
 
 两个子项目各自独立，共用同一套数据纪律——**代码进仓库，未发表数据不进**。
 
@@ -10,22 +10,28 @@
 
 | 目录 | 做什么 | 一句话 |
 |---|---|---|
-| **[ALASCAN/](ALASCAN/)** | 界面丙氨酸 / 饱和扫描 | FoldX + Rosetta 双引擎，专门处理"含配体"这件事 | 全程可不用 GPU | 
+| **[ALASCAN/](ALASCAN/)** | 界面扫描（FoldX + Rosetta） | 四个可复跑的 notebook，专门处理"含配体"这件事 |
 | **[GROMACS/](GROMACS/)** | 蛋白–多肽复合物的 MD 全流程 | 从晶体结构到界面分析，五阶段、每阶段有通过判据 |
 
 ---
 
-## ALASCAN/ — 界面扫描智能体
+## ALASCAN/ — 界面扫描（FoldX + Rosetta）
 
 界面扫描的常见陷阱是：初筛出来的"最佳候选"，换成含配体的慢方法后方向就翻了。
 
-ALASCAN 把流程拆成四道关卡，每道只放它能负责的信息过去：
+ALASCAN 现在是四个实际跑过的 notebook，按顺序用：
 
 ```
-界面残基识别 → pyfoldx 饱和扫描（初筛）→ FoldX 含配体复算 → Rosetta 独立验证
-                                                    ↓
-                                          三证据合并 + 分歧判定
+配体参数化（BTN）→ FoldX BuildModel 复算 ΔΔG_bind（含配体）→ Rosetta InterfaceAnalyzer（独立第二意见）
+                                                      ↳ 支线：FoldX 造 Y262A / W282A 突变体，喂给 GROMACS
 ```
+
+| Notebook | 做什么 |
+|---|---|
+| [FoldX Ligand Parameterizing](ALASCAN/FoldX%20Ligand%20Parameterizing.ipynb) | 给生物素（BTN）生成 FoldX 力场参数 |
+| [Foldx_bind_rank](ALASCAN/Foldx_bind_rank.ipynb) | 复合物注回 BTN、游离蛋白不注，算 ΔΔG_bind |
+| [Rosetta](ALASCAN/Rosetta.ipynb) | FastRelax + InterfaceAnalyzer，独立第二意见 |
+| [Foldx生成Y262A_W282A突变体](ALASCAN/Foldx生成Y262A_W282A突变体.ipynb) | 造突变体结构，喂给 GROMACS 模板 |
 
 **核心主张**：只跑一种方法、只看它的排序，会把最危险的候选送上实验台。两个独立引擎方向不一致时，那正是需要实验裁决的信号。
 
