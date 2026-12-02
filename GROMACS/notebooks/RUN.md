@@ -4,8 +4,8 @@
 
 | 段 | notebook | 输入 | 产出 |
 |---|---|---|---|
-| **A 配体参数化**（E0–E4） | [`Y262A生物素化多肽_MD参数化_ACPYPE.ipynb`](notebooks/Y262A生物素化多肽_MD参数化_ACPYPE.ipynb) | 复合物 PDB + 共轭物 mol2 | `out_biop_<VAR>/` 下的 `complex.gro`、`topol.top`、`check.tpr` |
-| **B 体系搭建 + MD**（M3–M8） | [`M3-M8_MD体系搭建接续_通用.ipynb`](notebooks/M3-M8_MD体系搭建接续_通用.ipynb) | A 段的 `complex.gro` + `topol.top` | `solv_ions.gro`、`md.tpr`、`md_*.xtc` |
+| **A 配体参数化**（E0–E4） | [`Y262A生物素化多肽_MD参数化_ACPYPE.ipynb`](Y262A生物素化多肽_MD参数化_ACPYPE.ipynb) | 复合物 PDB + 共轭物 mol2 | `out_biop_<VAR>/` 下的 `complex.gro`、`topol.top`、`check.tpr` |
+| **B 体系搭建 + MD**（M3–M8） | [`M3-M8_MD体系搭建接续_通用.ipynb`](M3-M8_MD体系搭建接续_通用.ipynb) | A 段的 `complex.gro` + `topol.top` | `solv_ions.gro`、`md.tpr`、`md_*.xtc` |
 
 ---
 
