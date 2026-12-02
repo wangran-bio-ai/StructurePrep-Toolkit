@@ -66,9 +66,26 @@ python3 alascan_wsl.py --report          # 三证据合并
 
 ---
 
+## 原始人工 notebook（实测跑通）
+
+`notebooks/` 下是这套体系**真正跑过**的两个手工 notebook，也是下面「复现性验证」一节的对照基准：
+
+| notebook | 负责的环节 | 里面踩过并修掉的坑 |
+|---|---|---|
+| `Foldx_bind_rank.ipynb` | 界面残基（重原子 < 5 Å）→ 复合物 / 游离受体双份饱和扫描 → ΔΔG_bind 排序 → BuildModel 含配体复算 → 突变体复合物 PDB 导出 | `pyfoldx.mutate` 丢 HETATM，配体从复合物里消失；`BuildModel` 输出会丢 BTN，必须从源结构嫁接回去 |
+| `Rosetta.ipynb` | relax 产物挑 WT 基准 → `MutateResidue` + 邻域重排 → `InterfaceAnalyzer` → ΔΔG 汇总 → 三证据合并 | 新旧两种 `.sc` 分数格式的解析；断点续跑；WT 基线必须固定 |
+
+两个本子**不含任何输出**——没有结构坐标，也没有定量结果，只有方法与判据。
+
+`alascan_agent_demo.ipynb` 是面向读者的展示版：它直接 `read_csv` 读 `scan_output/` 下算好的结果来做合并与出图，本身一条计算也不发起。所以它**不能单独跑**，要先由上面两个手工本子（或 `alascan_wsl.py` 的四段流水线）产出那些 CSV，再打开它。
+
+运行前只需改每个本子第一格的路径：`WORK_DIR` / `ROSETTA_BIN` / `FOLDX_BINARY`，以及 `yeats2_BTN_fixed.pdb`、`BTN.params` 的位置。
+
+---
+
 ## 复现性验证
 
-在一套真实的蛋白–生物素化多肽体系（受体 1000+ 原子 + 五肽 + 小分子配体）上，与人工 notebook 的原始结果逐项对照：
+在一套真实的蛋白–生物素化多肽体系（受体 1000+ 原子 + 五肽 + 小分子配体）上，与 `notebooks/` 里人工 notebook 的原始结果逐项对照：
 
 | 环节 | 验证方式 | 结果 |
 |---|---|---|
@@ -123,7 +140,10 @@ python3 alascan_wsl.py --report          # 三证据合并
 ```
 ALASCAN/
 ├── alascan_wsl.py             主程序（四段流水线）
-├── alascan_agent_demo.ipynb   完整演示 notebook
+├── alascan_agent_demo.ipynb   展示版 notebook（读 scan_output/ 的 CSV，本身不计算）
+├── notebooks/
+│   ├── Foldx_bind_rank.ipynb  手工 notebook：饱和扫描 + BuildModel 含配体复算
+│   └── Rosetta.ipynb          手工 notebook：Rosetta 界面 ΔΔG 复算
 ├── selftest.py                不依赖 FoldX/Rosetta 的自检（合成数据）
 ├── requirements.txt
 └── README.md
