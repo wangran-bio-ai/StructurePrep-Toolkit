@@ -175,8 +175,8 @@ python3 scripts/report_agent.py --out REPORT.md
 > **细节在哪**：`pipeline/` 只是把关键命令拆成五段（骨架 + 判据），真正逐格跑通、带自检关卡的完整版本是
 > `notebooks/` 下这两个 notebook：
 >
-> - `WT生物素化多肽_MD参数化_ACPYPE.ipynb` —— E0 环境自检 → 共轭物 GAFF2/AM1-BCC 参数化 → 复合物组装 → 拓扑自检。
->   CONFIG 里 `VARIANT` 决定操作哪个变体目录（**当前值是 `Y262A`**，这是从 WT 流程派生的那份，换体系只改 CONFIG）。
+> - `Y262A生物素化多肽_MD参数化_ACPYPE.ipynb` —— E0 环境自检 → 共轭物 GAFF2/AM1-BCC 参数化 → 复合物组装 → 拓扑自检。
+>   CONFIG 里 `VARIANT` 决定操作哪个变体目录（当前是 `Y262A`，换体系只改 CONFIG 与复合物 PDB）。
 > - `M3-M8_MD体系搭建接续_通用.ipynb` —— M3 溶剂化 → M4 离子（中和校验）→ M5 EM（收敛校验）→ M6 NVT（温度校验）
 >   → M7 NPT（密度校验）→ M8 生产 tpr；`VARIANT` 切换体系，幂等、不过即停。
 
@@ -229,7 +229,7 @@ python3 scripts/report_agent.py --out REPORT.md
 ├── docs/             方法学与指标判读（metrics_guide.md、REPORT.md）
 ├── pipeline/         五阶段入口脚本（01→05）
 ├── notebooks/        全细节实操版本（推荐照着跑）
-│   ├── WT生物素化多肽_MD参数化_ACPYPE.ipynb   E0→E4 参数化（VARIANT 切变体）
+│   ├── Y262A生物素化多肽_MD参数化_ACPYPE.ipynb  E0→E4 参数化（VARIANT 切变体）
 │   ├── M3-M8_MD体系搭建接续_通用.ipynb       M3→M8 体系搭建（VARIANT 切变体）
 │   ├── MD_pipeline / ligand_param            五阶段骨架版
 │   └── Analysis_notebook/  Contacts / MMGBSA / MD_metrics_{WT,Y262A,W282A,single}
