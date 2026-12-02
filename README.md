@@ -27,9 +27,9 @@ ALASCAN 现在是三个实际跑过的 notebook，按顺序用：
 
 | Notebook | 做什么 |
 |---|---|
-| [FoldX Ligand Parameterizing](ALASCAN/FoldX%20Ligand%20Parameterizing.ipynb) | 给生物素（BTN）生成 FoldX 力场参数 |
-| [Foldx_bind_rank](ALASCAN/Foldx_bind_rank.ipynb) | 复合物注回 BTN、游离蛋白不注，算 ΔΔG_bind |
-| [Rosetta](ALASCAN/Rosetta.ipynb) | FastRelax + InterfaceAnalyzer，独立第二意见 |
+| [FoldX Ligand Parameterizing](ALASCAN/notebooks/FoldX%20Ligand%20Parameterizing.ipynb) | 给生物素（BTN）生成 FoldX 力场参数 |
+| [Foldx_bind_rank](ALASCAN/notebooks/Foldx_bind_rank.ipynb) | 复合物注回 BTN、游离蛋白不注，算 ΔΔG_bind |
+| [Rosetta](ALASCAN/notebooks/Rosetta.ipynb) | FastRelax + InterfaceAnalyzer，独立第二意见 |
 
 **核心主张**：只跑一种方法、只看它的排序，会把最危险的候选送上实验台。两个独立引擎方向不一致时，那正是需要实验裁决的信号。
 

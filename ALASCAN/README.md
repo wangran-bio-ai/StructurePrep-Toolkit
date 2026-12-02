@@ -13,13 +13,13 @@
 
 | 顺序 | 文件 | 做什么 | 耗时 |
 |---|---|---|---|
-| 1 | [FoldX Ligand Parameterizing.ipynb](FoldX%20Ligand%20Parameterizing.ipynb) | 给生物素（BTN）生成 FoldX 力场参数，否则 FoldX 不认这个配体 | 分钟级 |
-| 2 | [Foldx_bind_rank.ipynb](Foldx_bind_rank.ipynb) | FoldX `BuildModel` 复算界面突变：复合物（`_cx`）注回 BTN，游离蛋白（`_pr`）不注，得到 ΔΔG_bind | 每个突变几分钟 |
-| 3 | [Rosetta.ipynb](Rosetta.ipynb) | Rosetta 独立第二意见：relax 产物 → 挑 WT 基准 → `MutateResidue` + 邻域重排 → `InterfaceAnalyzer` → ΔΔG 汇总 | 每个突变十几分钟 |
+| 1 | [FoldX Ligand Parameterizing.ipynb](notebooks/FoldX%20Ligand%20Parameterizing.ipynb) | 给生物素（BTN）生成 FoldX 力场参数，否则 FoldX 不认这个配体 | 分钟级 |
+| 2 | [Foldx_bind_rank.ipynb](notebooks/Foldx_bind_rank.ipynb) | FoldX `BuildModel` 复算界面突变：复合物（`_cx`）注回 BTN，游离蛋白（`_pr`）不注，得到 ΔΔG_bind | 每个突变几分钟 |
+| 3 | [Rosetta.ipynb](notebooks/Rosetta.ipynb) | Rosetta 独立第二意见：relax 产物 → 挑 WT 基准 → `MutateResidue` + 邻域重排 → `InterfaceAnalyzer` → ΔΔG 汇总 | 每个突变十几分钟 |
 
 三步是一条链：第 1 步产出的 `BTN.params` 是第 2、3 步的输入；第 2 步筛出的候选交给第 3 步复核。
 
-逐步命令、突变写法、ΔΔG 公式与判定阈值见 **[RUN.md](RUN.md)**（丙氨酸扫描）。
+逐步命令、突变写法、ΔΔG 公式与判定阈值见 **[RUN.md](notebooks/RUN.md)**（丙氨酸扫描）。
 
 ---
 
