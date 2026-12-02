@@ -52,7 +52,7 @@ micromamba create -p ./env -c conda-forge python=3.11 numpy pandas matplotlib \
 micromamba activate ./env
 
 # 建体系：EM → NVT → NPT → 生产
-jupyter lab notebooks/MD_pipeline.ipynb
+jupyter lab notebooks/M3-M8_MD体系搭建接续_通用.ipynb
 
 # 结构指标：一次算完所有变体并排序
 python3 scripts/analysis_agent.py WT Y262A W282A --ref WT
@@ -167,8 +167,8 @@ python3 scripts/report_agent.py --out REPORT.md
 | 阶段 | 做什么 | 通过判据 | 入口 |
 |---|---|---|---|
 | 01 结构准备 | 拆链、去水、断点/缺原子检查、突变体建模 | 0 断点、0 缺原子、非标准残基清单明确 | `pipeline/01_prepare.sh` |
-| 02 配体参数化 | GAFF2 + AM1-BCC；共价修饰肽**整体**参数化 | 原子数 / 电荷和 = 净电荷 / 残基名一致 | `notebooks/ligand_param.ipynb` |
-| 03 体系搭建 | pdb2gmx → 拼 itp → 盒子 → 溶剂化 → 离子 | `Total charge` 对账；水数×3+溶质 = gro 原子数 | `notebooks/MD_pipeline.ipynb` |
+| 02 配体参数化 | GAFF2 + AM1-BCC；共价修饰肽**整体**参数化 | 原子数 / 电荷和 = 净电荷 / 残基名一致 | `notebooks/Y262A生物素化多肽_MD参数化_ACPYPE.ipynb` |
+| 03 体系搭建 | pdb2gmx → 拼 itp → 盒子 → 溶剂化 → 离子 | `Total charge` 对账；水数×3+溶质 = gro 原子数 | `notebooks/M3-M8_MD体系搭建接续_通用.ipynb` |
 | 04 平衡与生产 | EM → NVT(100 ps) → NPT(100 ps) → 100 ns | EM `Fmax<1000`；NVT ±5 K；NPT 密度 ≈1000 kg/m³ | `pipeline/04_run.sh` |
 | 05 界面分析 | 结构指标 → 逐残基接触 → MM/GBSA | 见下节"三条判读边界" | `scripts/*_agent.py` |
 
@@ -179,6 +179,8 @@ python3 scripts/report_agent.py --out REPORT.md
 >   CONFIG 里 `VARIANT` 决定操作哪个变体目录（当前是 `Y262A`，换体系只改 CONFIG 与复合物 PDB）。
 > - `M3-M8_MD体系搭建接续_通用.ipynb` —— M3 溶剂化 → M4 离子（中和校验）→ M5 EM（收敛校验）→ M6 NVT（温度校验）
 >   → M7 NPT（密度校验）→ M8 生产 tpr；`VARIANT` 切换体系，幂等、不过即停。
+>
+> 逐步命令、mdp 参数与每步判据见 **[RUN.md](RUN.md)**。
 
 **这类体系的默认选择**（都是实测对比后定的，不是照抄教程）：
 
@@ -231,7 +233,7 @@ python3 scripts/report_agent.py --out REPORT.md
 ├── notebooks/        全细节实操版本（推荐照着跑）
 │   ├── Y262A生物素化多肽_MD参数化_ACPYPE.ipynb  E0→E4 参数化（VARIANT 切变体）
 │   ├── M3-M8_MD体系搭建接续_通用.ipynb       M3→M8 体系搭建（VARIANT 切变体）
-│   ├── MD_pipeline / ligand_param            五阶段骨架版
+│   ├── RUN.md                               两段 run 手册（参数化 / MD 逐步命令 + 判据）
 │   └── Analysis_notebook/  Contacts / MMGBSA / MD_metrics_{WT,Y262A,W282A,single}
 ├── scripts/          analysis_agent / contacts_agent / mmpbsa_agent /
 │                     amber_decomp / aromatic_cage / report_agent /
