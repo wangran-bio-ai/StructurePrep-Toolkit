@@ -78,6 +78,8 @@ ALASCAN 现在是三个实际跑过的 notebook，按顺序用：
 
 FoldX 与 Rosetta 的许可证各自独立，本仓库**不打包**任何二进制。
 
+完整的软件清单、实测版本与安装命令见 **[INSTALL.md](INSTALL.md)**。
+
 ---
 
 ## 许可
