@@ -39,7 +39,7 @@
 | MM/GBSA | ✅ 六变体（125 帧/变体，50–100 ns） |
 | 逐残基接触 / 芳香笼 / 逐残基分解 | ✅ 六变体 |
 | 结果报告 | ✅ `docs/REPORT.md` + `results/MD_results_summary.pptx` |
-| 结构文件与轨迹 | ❌ **不在仓库内**（未发表数据，见 `data/README.md`） |
+| 结构文件与轨迹 | ❌ **不在仓库内**（未发表数据，规则见仓库根 `.gitignore`） |
 
 ---
 
@@ -166,14 +166,13 @@ python3 scripts/report_agent.py --out REPORT.md
 
 | 阶段 | 做什么 | 通过判据 | 入口 |
 |---|---|---|---|
-| 01 结构准备 | 拆链、去水、断点/缺原子检查、突变体建模 | 0 断点、0 缺原子、非标准残基清单明确 | `pipeline/01_prepare.sh` |
+| 01 结构准备 | 拆链、去水、断点/缺原子检查、突变体建模 | 0 断点、0 缺原子、非标准残基清单明确 | `RUN.md` §0 |
 | 02 配体参数化 | GAFF2 + AM1-BCC；共价修饰肽**整体**参数化 | 原子数 / 电荷和 = 净电荷 / 残基名一致 | `notebooks/Y262A生物素化多肽_MD参数化_ACPYPE.ipynb` |
 | 03 体系搭建 | pdb2gmx → 拼 itp → 盒子 → 溶剂化 → 离子 | `Total charge` 对账；水数×3+溶质 = gro 原子数 | `notebooks/M3-M8_MD体系搭建接续_通用.ipynb` |
-| 04 平衡与生产 | EM → NVT(100 ps) → NPT(100 ps) → 100 ns | EM `Fmax<1000`；NVT ±5 K；NPT 密度 ≈1000 kg/m³ | `pipeline/04_run.sh` |
+| 04 平衡与生产 | EM → NVT(100 ps) → NPT(100 ps) → 100 ns | EM `Fmax<1000`；NVT ±5 K；NPT 密度 ≈1000 kg/m³ | `RUN.md` §B（M5–M8） |
 | 05 界面分析 | 结构指标 → 逐残基接触 → MM/GBSA | 见下节"三条判读边界" | `scripts/*_agent.py` |
 
-> **细节在哪**：`pipeline/` 只是把关键命令拆成五段（骨架 + 判据），真正逐格跑通、带自检关卡的完整版本是
-> `notebooks/` 下这两个 notebook：
+> **细节在哪**：逐步命令与判据见 [RUN.md](RUN.md)，逐格跑通、带自检关卡的完整版本是两个 notebook：
 >
 > - `Y262A生物素化多肽_MD参数化_ACPYPE.ipynb` —— E0 环境自检 → 共轭物 GAFF2/AM1-BCC 参数化 → 复合物组装 → 拓扑自检。
 >   CONFIG 里 `VARIANT` 决定操作哪个变体目录（当前是 `Y262A`，换体系只改 CONFIG 与复合物 PDB）。
@@ -227,9 +226,7 @@ python3 scripts/report_agent.py --out REPORT.md
 ## 仓库结构
 
 ```
-├── data/             ★ 空占位：晶体结构与轨迹未发表，默认不入库（见 data/README.md）
 ├── docs/             方法学与指标判读（metrics_guide.md、REPORT.md）
-├── pipeline/         五阶段入口脚本（01→05）
 ├── RUN.md            两段 run 手册：参数化 / MD 的逐步命令与判据
 ├── notebooks/        全细节实操版本（推荐照着跑）
 │   ├── Y262A生物素化多肽_MD参数化_ACPYPE.ipynb  E0→E4 参数化（VARIANT 切变体）
@@ -298,8 +295,7 @@ python3 scripts/report_agent.py --out REPORT.md
 
 ## 数据可用性
 
-晶体结构、MD 轨迹与拓扑（约 100 GB）**未包含在本仓库**，待相关论文发表后按
-[`data/README.md`](data/README.md) 中的步骤解禁。仓库内只保留汇总表、图与脚本。
+晶体结构、MD 轨迹与拓扑（约 100 GB）**未包含在本仓库**，待相关论文发表后，按仓库根 `.gitignore` 的白名单逐条放行。仓库内只保留汇总表、图与脚本。
 
 ## 联系与致谢
 
