@@ -1,14 +1,12 @@
-# ALASCAN 运行手册：丙氨酸扫描（FoldX + Rosetta）
+# ALASCAN 运行手册（v2：共价配体 BTN-Lys）
 
-目标：把界面残基逐个突变成 **ALA**，判断哪个位点真正在"扛"结合——换掉它，ΔΔG_bind 掉得最多的就是热点。
+目标：在蛋白–生物素化多肽界面上做**粗筛/排除**，把候选从 25 个界面/次层残基缩到个位数，再交给 MD 定量排序。
 
-和饱和扫描的区别：**每个位点只算一个突变（→ALA）**，位点数 = 计算量，12 个位点就是 12 组，不是 19×12。
+与 v1 的区别：
 
-| 段 | 对应 notebook | 产出 |
-|---|---|---|
-| 配体参数化 | [`FoldX Ligand Parameterizing.ipynb`](FoldX%20Ligand%20Parameterizing.ipynb) | `BTN.params` |
-| FoldX 复算 | [`Foldx_bind_rank.ipynb`](Foldx_bind_rank.ipynb) | `scan_output/ddG_withBTN.csv` |
-| Rosetta 复核 | [`Rosetta.ipynb`](Rosetta.ipynb) | `scan_output/ddG_rosetta_final.csv` |
+1. 输入结构改为 **15 原子酰胺型 BTN**（删除伪 O11）；
+2. 每次 `BuildModel` 后检查 **C11–NZ**（酰胺键），断键的突变作废；
+3. 漏斗按**四个结构信号**分类，并把**第二层 5–8 Å** 纳入。
 
 ---
 
@@ -16,226 +14,147 @@
 
 | 工具 | 本机路径 | 用途 |
 |---|---|---|
-| FoldX 5 | `~/foldx5/foldx`（同级有 `molecules/`、`rotabase.txt`） | `BuildModel` / `Stability` |
-| Rosetta | `.../rosetta_scripts.default.linuxgccrelease` | `FastRelax` + `InterfaceAnalyzer` |
-| pyfoldx | base 环境（`~/miniconda3/bin/python`） | 读结构、接口能量、初筛 |
-| BTN 参数 | 工作目录下 `BTN.params` | 没它 FoldX/Rosetta 都不认生物素 |
+| FoldX 5 | `~/foldx5/foldx`（同级 `molecules/`、`rotabase.txt`） | `BuildModel` / `Stability` |
+| Rosetta | `.../rosetta_scripts.default.linuxgccrelease` | `InterfaceAnalyzer` |
+| pyfoldx | `~/miniconda3/bin/python` | 参数化、读结构 |
+| 配体参数 | 工作目录 `molecules/BTN.json`、`BTN_amide.params` | 15 原子酰胺型 |
 
-```bash
-cd ~/yeats2_work/FoldX+Rosetta
-export PATH=$PATH:~/foldx5
-```
-
-**结构约定**：`yeats2_BTN_fixed.pdb` —— 链 **A** = YEATS2（晶体编号，如 204–329），链 **C** = 肽，链 **D** = BTN。
+**结构约定**：`yeats2_BTN_clean.pdb` —— 链 **A** = YEATS2（204–329），链 **C** = 肽 L10–G14，链 **D** = BTN（15 原子）；
+`LINK NZ LYS C 12 – C11 BTN D 1 = 1.486 Å`。
 
 ---
 
-## 1 · 给 BTN 做 FoldX 参数（只需一次）
-
-跑 [`FoldX Ligand Parameterizing.ipynb`](FoldX%20Ligand%20Parameterizing.ipynb)，产出 `BTN.params`。
-
-**判据**：`BTN.params` 里 ATOM 行的原子名，与复合物里 BTN 的 HETATM 原子名一一对上（缺一个后面 Stability 就会算错）。
-
----
-
-## 2 · 找界面残基（不做计算，秒级）
-
-判据：受体（链 A）任一重原子到配体（链 C+D）的距离 < **5.0 Å**。
+## 1 · 结构准备（一次性）
 
 ```python
-# 直接读 PDB，不依赖任何工具
-def interface_positions(pdb, rec="A", lig="CD", cutoff=5.0):
-    ra, la = [], []
-    for l in open(pdb):
-        if not l.startswith(("ATOM", "HETATM")):
-            continue
-        ch = l[21]
-        xyz = (float(l[30:38]), float(l[38:46]), float(l[46:54]))
-        if ch == rec:
-            ra.append((int(l[22:26]), xyz))
-        elif ch in lig:
-            la.append(xyz)
-    cut2 = cutoff ** 2
-    hit = {}
-    for resi, (x, y, z) in ra:
-        for (lx, ly, lz) in la:
-            if (x-lx)**2 + (y-ly)**2 + (z-lz)**2 <= cut2:
-                hit[resi] = True
-                break
-    return sorted(hit)
+# 1) 只取单拷贝：链 A + 链 C + BTN D1；丢弃 B/E/D2/SO4
+# 2) 删除伪 O11（v1 用 C11→O12 与 C11→C10 的角平分线补出来的，距 NZ 0.285 Å）
+# 3) 保留 LINK
 ```
 
-本机实测（`yeats2_BTN_fixed.pdb`，5 Å）得到 12 个位点：
-
-```
-A228 A230 A259 A261 A262 A279 A280 A281 A282 A283 A284 A285
-```
+**判据**：
+- BTN 恰好 **15** 个原子，原子名 `N1 S1 C2 N2 C3 O3 C4 C5 C6 C7 C8 C9 C10 C11 O12`；
+- 无 `O11`；
+- `NZ–C11 = 1.486 Å`。
 
 ---
 
-## 3 · 生成丙氨酸突变列表
+## 2 · 配体参数化（15 原子）
 
-FoldX 的突变写法是 **`<野生型><链><残基号><新残基>`**，一个突变占一行、以 `;` 结尾：
+- **FoldX**：`pyfoldx.paramx.parameterize` → `molecules/BTN.json`；O12 按羰基配型（acceptor=2, donor=0, −0.6）。
+- **Rosetta**：`BTN_amide.params`（15 原子，`NAME BTN`）。
 
-```text
-KA282A;
-```
+**判据**：FoldX `Stability` 含 BTN 时 `nres=132`；去掉 BTN 时 `nres=131`，且两者 `Total` 不同。
 
-注意是 `KA282A` 不是 `K282A`——**链号不能省**，省了 FoldX 会报 `Could not find residue`。
-
-生成列表（跳过本身就是 ALA 的位点）：
-
-```python
-THREE2ONE = {"ALA":"A","ARG":"R","ASN":"N","ASP":"D","CYS":"C","GLN":"Q","GLU":"E",
-             "GLY":"G","HIS":"H","ILE":"I","LEU":"L","LYS":"K","MET":"M","PHE":"F",
-             "PRO":"P","SER":"S","THR":"T","TRP":"W","TYR":"Y","VAL":"V"}
-
-def make_ala_list(pdb, positions, chain="A"):
-    wt = {}
-    for l in open(pdb):
-        if l.startswith("ATOM") and l[21] == chain:
-            wt[int(l[22:26])] = l[17:20].strip()
-    out = []
-    for p in positions:
-        w3 = wt.get(p)
-        if w3 is None or w3 == "ALA":
-            continue
-        out.append("%s%s%dA" % (THREE2ONE[w3], chain, p))
-    return out
-```
-
-**判据**：打印出来的列表长度 ≈ 位点数（本身是 ALA 的位点会被跳过），每个字符串形如 `KA282A`。
+> v1 的 `BTN.params` 是 16 原子（含 O11），会把 O11 放在 NZ 上，已弃用。
 
 ---
 
-## 4 · FoldX 复算（BuildModel + Stability，含 BTN）
+## 3 · 界面残基与第二层
 
-关键点：**`BuildModel` 会把 HETATM 丢掉**，BTN 从复合物里消失，所以复合物那侧要把 BTN 从源结构注回去；游离蛋白那侧本来就不该有 BTN。
+### 第一层（5 Å，12 个）
+
+```
+D228  S230  H259  S261  Y262  R279  R280  G281  W282  G283  E284  F285
+```
+
+### 第二层（5–8 Å，13 个）
+
+```
+T278  W234  N265  P260  L307  L309  K263  T231  Q229  P286  L258  H232  P264
+```
+
+判据：受体链 A 任一重原子到配体（链 C+D）的最小距离。
+
+---
+
+## 4 · 四个结构信号分类
+
+| 信号 | 残基 | 数据 |
+|---|---|---|
+| **边缘接触 4.0–5.0 Å** | **D228**（4.99 Å）、**S230**（4.06 Å） | D228 与 R280 胍基 2.72 Å 盐桥；S230 距 R280 CB 4.21 Å |
+| **小残基旁空腔（G/A/S）** | **G281**（3.75 Å）、**G283**（3.67 Å） | 空腔扫描：无封闭空腔（9.3 Å³）；G281A 蛋白去稳定 +1.74 |
+| **极性未满足/去溶剂化** | **S261**（3.24/3.10 Å）、**H259**（3.29 Å 到 Lys CE）、**E284**（3.44 Å 到 Lys CB） | S261 紧口袋；E284 φ=−96.7° |
+| **同号电荷/胍基贴羰基** | **R279**（NH1–O3 4.08 Å）、**R280**（被 D228 钉住） | 均为电荷锚点 |
+| **π–π 堆积（额外）** | **W282**（3.12/3.17 Å）、**Y262**（3.29 Å）、**F285**（4.04 Å） | 生物素脲环的芳香底板 |
+
+### 第二层的 Ala 扫描结果
+
+| 位点 | ΔΔG_bind(Ala) | 说明 |
+|---|---|---|
+| N265A | −0.33 | 第二层里唯一有信号的（钉住 R279，3.20 Å） |
+| L258A | −0.19 | — |
+| 其余 11 个 | −0.01 … +0.29 | 无热点 |
+
+N265 饱和：FoldX N265Q **−1.10**；Rosetta 晶体姿态 −0.05（未证实）。
+
+---
+
+## 5 · FoldX 扫描（BuildModel + 回补 BTN + Stability）
 
 ```bash
-# 复合物（_cx）：把 BTN 注回后再算
-mkdir -p bm_KA282A_cx && cp yeats2_BTN_fixed.pdb bm_KA282A_cx/tmp.pdb && cp -r molecules bm_KA282A_cx/
-echo 'KA282A;' > bm_KA282A_cx/individual_list.txt
-(cd bm_KA282A_cx && ~/foldx5/foldx --command=BuildModel --pdb=tmp.pdb \
-    --mutant-file=individual_list.txt --numberOfRuns=1 --output-dir=.)
-
-# 游离 YEATS2（_pr）：只有 A 链，不注 BTN
-(cd bm_KA282A_pr && ~/foldx5/foldx --command=BuildModel --pdb=tmp.pdb \
-    --mutant-file=individual_list.txt --numberOfRuns=1 --output-dir=.)
-
-# 四个结构各跑一次 Stability，取 Total energy
+# 复合物侧
+echo 'SA261A;' > individual_list.txt
+~/foldx5/foldx --command=BuildModel --pdb=tmp.pdb --mutant-file=individual_list.txt \
+    --numberOfRuns=1 --output-dir=.
+# 把 15 原子 BTN 插到 END 之前，再算 Stability
 ~/foldx5/foldx --command=Stability --pdb=tmp.pdb --output-dir=.
 ```
 
-ΔΔG 的算法（双突变环近似）：
+突变写法：**大写**新残基（`SA261A;`），小写会被 FoldX 当修饰残基（HYP/TPO/PTR）。
+
+ΔΔG 算法：
 
 ```
 ΔΔG_bind = (E_mut,复合物 − E_wt,复合物) − (E_mut,游离 − E_wt,游离)
 ```
 
-**判据**：
-- 每个 `bm_*_cx` 里同时有 `WT_*.pdb` 和突变体 `*.pdb`；
-- 复合物侧的 `tmp.pdb` 含 BTN（`grep -c 'HETATM.*BTN'` 与源文件一致）；
-- `Stability` 能解析出 `Total`，否则看 `.fxout`。
+**每次必须检查**：回补后 `NZ–C11` 是否仍在 **1.20–1.75 Å**；否则该突变的酰胺键已断，ΔΔG 作废。
 
 ---
 
-## 5 · Rosetta 复核（独立第二意见）
+## 6 · Rosetta 方向复核
 
 ```bash
-# 1) 从 relax 结果里挑总能量最低的模型当 WT 基准
-#    （notebook 里 pick_best_model 干这件事，产物 wt_ref.pdb）
-# 2) 每个位点生成一份 XML：MutateResidue → FastRelax → InterfaceAnalyzer
-./rosetta_scripts.default.linuxgccrelease \
-    -s wt_ref.pdb -in:file:native wt_ref.pdb \
-    -parser:protocol ddg_KA282A.xml \
-    -extra_res_fa BTN.params -ex1 -ex2 \
-    -out:file:scorefile score_KA282A.sc -overwrite
+./rosetta_scripts... -s complex_clean.pdb -parser:protocol iface.xml \
+  -extra_res_fa BTN_amide.params -ex1 -ex2 \
+  -out:file:scorefile iface.sc -overwrite
 ```
 
-XML 的骨架（notebook 里由 `build_mutant_xml` 生成）：
+XML：`MutateResidue` + `InterfaceAnalyzerMover(interface="A_CD", pack_input=0, pack_separated=0)`。
 
-```xml
-<ROSETTASCRIPTS>
-  <SCOREFXNS>
-    <ScoreFunction name="ref15" weights="ref2015"/>
-    <ScoreFunction name="ref15_cst" weights="ref2015">
-      <Reweight scoretype="coordinate_constraint" weight="1.0"/>
-    </ScoreFunction>
-  </SCOREFXNS>
-  <MOVERS>
-    <AddConstraints name="add_csts">
-      <CoordinateConstraintGenerator name="cst" sd="0.5" native="yes"/>
-    </AddConstraints>
-    <MutateResidue name="mut" target="282A" new_res="ALA"/>
-    <FastRelax name="relax" scorefxn="ref15_cst"/>
-    <InterfaceAnalyzerMover name="iface" scorefxn="ref15" pack_input="0" pack_separated="0" interface="A_CD"/>
-  </MOVERS>
-  <PROTOCOLS>
-    <Add mover="add_csts"/>
-    <Add mover="mut"/>
-    <Add mover="relax"/>
-    <Add mover="iface"/>
-  </PROTOCOLS>
-</ROSETTASCRIPTS>
-```
-
-ΔΔG 的算法：
-
-```
-ΔΔG_Rosetta = dG_separated(突变体) − dG_separated(WT)
-```
-
-**判据**：`score_<tag>.sc` 里能读到 `dG_separated` 列；`-extra_res_fa BTN.params` 漏了会直接报 `Cannot find residue type BTN`。
+**判据**：突变侧链–配体最近重原子 ≥ 2.8 Å 才可评分；`dG_separated` 只比方向。
 
 ---
 
-## 6 · 合并与判定
+## 7 · 漏斗（逐层）
 
-| 条件 | 结论 |
-|---|---|
-| 两引擎同向且 Rosetta ΔΔG < −1.0 | ✅ 强候选（该位点确实是热点） |
-| 两引擎同向且 Rosetta ΔΔG < −0.5 | 🟡 候选 |
-| 两引擎同向但接近 0 | ⚪ 中性/淘汰 |
-| 两引擎**方向相反** | 🔴 分歧——不要挑一个报，这是要实验裁决的信号 |
-
-> 丙氨酸扫描的常规解读：ΔΔG_bind **越正**说明该残基越重要（换成 ALA 后结合变差）。
-> 负值不要直接说成"增强亲和力"，多半是 ALA 消除了空间冲突或者换来了新的疏水接触。
-
----
-
-## 7 · 判读边界
-
-1. **FoldX 的 ΔΔG_bind 是双突变环近似**：方向可信，绝对值 ±1–2 kcal/mol，不含熵、不含显式水。
-2. **Rosetta 的 `dG_separated` 与 FoldX 量纲不同**：只比方向，不比大小。
-3. **pyfoldx 的饱和扫描不能当最终数值**：它的 `mutate` 丢 HETATM，只配做初筛。
-4. **两引擎不一致不是 bug**，是需要实验（ITC / 突变体结合实验）裁决的地方。
-5. 本流程**不预测亲和力**；要数值走 FEP 或伞形采样。
+| 层 | 操作 | 剩余 |
+|---|---|---|
+| L0 | 第一层 12 + 第二层 13 | **25** |
+| L1 | 四信号分类；排除 π–π 锚（W282/Y262/F285）与电荷锚（R279/R280） | 7：D228, S230, H259, S261, G281, G283, E284 |
+| L2 | 排除无改造空间：S261（紧口袋/断键）、G281/G283（无空腔）、H259（芳香网络） | 4：D228, S230, E284 + 第二层 N265 |
+| L3 | FoldX 稳定性：D228 去稳定（+0.85…+2.88）淘汰 | S230M/V、E284P/K/R、N265Q |
+| L4 | Rosetta 方向：E284K 分歧、E284R/N265Q 中性 | S230M、S230V、E284P |
+| L5 | 送 MD | **WT + S230M、S230V、N265Q、E284P、S261E** |
 
 ---
 
-## 8 · 排错
+## 8 · 已知坑
 
-| 现象 | 原因 / 处理 |
-|---|---|
-| `Could not find residue 282A` | 突变串漏了链号，应为 `KA282A` |
-| `BuildModel` 成功但复合物里没有 BTN | 正常，需要 `inject_btn` 从源结构把 HETATM 注回 |
-| `Stability` 报 `Total` 解析失败 | 看同目录 `*.fxout`，有的版本把 Total 写文件不写 stdout |
-| Rosetta 报 `Cannot find residue type BTN` | 少 `-extra_res_fa BTN.params` |
-| Rosetta `dG_separated` 列找不到 | 分数文件表头解析错位，检查 `SCORE:` 前缀处理 |
-| 结果里出现正的 ΔΔG_bind 还被标成"提升" | 排序符号搞反：**ΔΔG_bind 越正 = 该位点越重要** |
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| 旧结果里 W282A 是“增强” | 16 原子 BTN 的伪 O11 假排斥 + 配体被推走 | 用 15 原子模型重算 |
+| BuildModel 后复合物里没有 BTN | BuildModel 丢 HETATM | 回补 BTN 再 Stability |
+| `SA261a;` 报修饰残基 | 小写被当修饰码 | 改大写 |
+| 回补后 NZ–C11 > 1.75 Å | 酰胺键已断 | 该突变作废 |
+| Rosetta 无 relax 时突变侧链撞配体 | 晶体姿态太紧 | 标记“不可评分”，交 MD |
+| 整条肽当配体做 relax | 配体 RMSD 5.6–19.3 Å | 不能用；需 BTL 或 MD |
 
 ---
 
-## 9 · 产物与入库
+## 9 · 边界
 
-```
-scan_output/                 # 汇总表（被 .gitignore 排除，不入库）
-ddG_withBTN.csv              # FoldX 含 BTN 的 ΔΔG_bind
-ddG_rosetta_final.csv        # Rosetta 的 ΔΔG
-bm_<mut>_cx/ bm_<mut>_pr/    # BuildModel 输出（排除）
-stab_<mut>_*/                # Stability 输出（排除）
-ddg_<tag>.xml  score_<tag>.sc# Rosetta 中间件（排除）
-```
-
-未发表数据（结构、逐突变结果）**默认不入库**，见仓库根目录 `.gitignore`。
+- 本流程只做**排除**，不做定量排序；FoldX 绝对值 ±1–2 kcal/mol，Rosetta 只比方向。
+- Rosetta 的**弛豫态**排序需要 BTL 共价残基（未完成的手工参数化），本仓库不提供。
+- 定量排序走 **MD**：共价拓扑 + WT 对照 + ≥3 重复 + MM-PBSA。

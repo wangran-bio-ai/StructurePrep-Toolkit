@@ -14,7 +14,7 @@
 | 顺序 | 文件 | 做什么 | 耗时 |
 |---|---|---|---|
 | 1 | [FoldX Ligand Parameterizing.ipynb](notebooks/FoldX%20Ligand%20Parameterizing.ipynb) | 给生物素（BTN）生成 FoldX 力场参数，否则 FoldX 不认这个配体 | 分钟级 |
-| 2 | [Foldx_bind_rank.ipynb](notebooks/Foldx_bind_rank.ipynb) | FoldX `BuildModel` 复算界面突变：复合物（`_cx`）注回 BTN，游离蛋白（`_pr`）不注，得到 ΔΔG_bind | 每个突变几分钟 |
+| 2 | [Foldx_bind_rank.ipynb](notebooks/Foldx_bind_rank.ipynb) | FoldX `BuildModel` 复算界面突变：复合物（`_cx`）注回 **15 原子 BTN**，游离蛋白（`_pr`）不注，得到 ΔΔG_bind；每次检查 C11–NZ 酰胺键 | 每个突变几分钟 |
 | 3 | [Rosetta.ipynb](notebooks/Rosetta.ipynb) | Rosetta 独立第二意见：relax 产物 → 挑 WT 基准 → `MutateResidue` + 邻域重排 → `InterfaceAnalyzer` → ΔΔG 汇总 | 每个突变十几分钟 |
 
 三步是一条链：第 1 步产出的 `BTN.params` 是第 2、3 步的输入；第 2 步筛出的候选交给第 3 步复核。
@@ -25,11 +25,11 @@
 
 ## v2 修正：共价配体（BTN-Lys）
 
-原三个 notebook 在**共价配体**上会给出不可用的 ΔΔG：16 原子 BTN 含伪 O11（距 Lys NZ 0.285 Å）、
-`BuildModel` 丢配体、小写突变码被 FoldX 当修饰残基。修正版见：
+`Foldx_bind_rank.ipynb` 与 `notebooks/RUN.md` 已替换为修正版：15 原子酰胺型 BTN、显式 `inject_btn`、
+每次 `BuildModel` 后检查 C11–NZ 酰胺键；漏斗按**四个结构信号**分类，并纳入**第二层 5–8 Å**。
 
-- **[PIPELINE.md](PIPELINE.md)**：五段流水线、逐层漏斗结果、已知坑与边界
-- **[Foldx_verify_v2.ipynb](notebooks/Foldx_verify_v2.ipynb)**：15 原子 BTN、显式 `inject_btn`、C11–NZ 酰胺键检查
+- **[PIPELINE.md](PIPELINE.md)**：五段流水线、四信号分类、逐层漏斗、已知坑与边界
+- **[notebooks/RUN.md](notebooks/RUN.md)**：v2 运行手册
 
 > 修正版只做“粗筛/排除”，不用于定量排序；定量排序请走 MD（共价拓扑 + WT 对照 + 重复）。
 
