@@ -1,8 +1,8 @@
 residue,wt,d_btn,d_lys,signal,note
 A228,D,4.99,10.80,edge,pins R280 via 2.72 A salt bridge
-A230,S,4.06,8.57,edge,near R280 CB (4.21 A)
+A230,S,4.06,8.57,edge,only 4% open directions around CB; V/M side chains clash with BTN ring
 A259,H,5.35,3.29,polar/aromatic,contacts Lys CE 3.29 A; aromatic network
-A261,S,3.24,3.10,polar-tight,18/19 mutations break C11-NZ amide in BuildModel
+A261,S,3.24,3.10,polar-tight,22% open directions; S261E clash-free rotamer OE-BTN 3.2 A / OE-NZ 4.2 A
 A262,Y,3.29,5.15,pi-pi,stacks BTN ring
 A279,R,3.74,9.72,charge,NH1-O3 4.08 A; pinned by N265 3.20 A
 A280,R,3.09,7.17,charge,pinned by D228 2.72 A; side chain 5.5-5.8 A from BTN

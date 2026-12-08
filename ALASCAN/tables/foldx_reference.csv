@@ -4,6 +4,7 @@ EA284K,-1.072,0.192,yes,divergent vs Rosetta
 SA230M,-0.728,-0.220,yes,crystal-pose clash with BTN ring -> induced-fit only
 EA284R,-0.698,0.102,yes,neutral
 SA230P,-0.627,-0.255,yes,neutral
-SA230V,-0.569,0.988,yes,crystal-pose clash with BTN ring (3.90 A is a strained rotamer); S230 site is tight
+SA230V,-0.569,0.988,yes,crystal-pose clash with BTN ring; S230 site is tight (4% open)
+SA261E,,,no,FoldX invalid (BuildModel pushes Lys12; amide broken); use Rosetta packed rotamer (OE-BTN 3.2 A)
 WA282A,0.25,0.00,yes,anchor control (separate run)
 YA262A,1.79,1.23,yes,anchor control (separate run)
