@@ -1,7 +1,7 @@
 layer,operation,remaining,residues
 L0,first shell 5 A + second shell 5-8 A,25,"12 + 13"
 L1,"four signals; remove pi-pi and charge anchors",7,"D228,S230,H259,S261,G281,G283,E284"
-L2,"remove no-space (S261,G281,G283,H259)",4,"D228,S230,E284,N265"
-L3,"FoldX stability/clash",6,"S230M(clash,induced-fit only),S230V,E284P,E284K,E284R,N265Q"
-L4,"Rosetta direction",2,"S230V,E284P"
-L5,"MD shortlist",5,"WT,S230V,N265Q,E284P,S261E"
+L2,"remove no-space (S261 tight; S230 tight: V/M clash with BTN ring; G281/G283 no cavity; H259 aromatic)",3,"D228,E284,N265"
+L3,"FoldX stability/clash",4,"E284P,E284K,E284R,N265Q"
+L4,"Rosetta direction",1,"E284P"
+L5,"MD shortlist",4,"WT,N265Q,E284P,S261E"
