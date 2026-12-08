@@ -81,7 +81,23 @@ Ala 扫描：全部 |ΔΔG_bind| < 0.35（N265A −0.33 最大）；N265 饱和�
 
 ---
 
-## 5 · 边界
+## 5 · 参考数据与图
+
+| 文件 | 内容 |
+|---|---|
+| [`tables/interface_5A.csv`](tables/interface_5A.csv) | 第一层 12 残基：到 BTN/Lys 距离、四信号分类 |
+| [`tables/second_shell_5_8A.csv`](tables/second_shell_5_8A.csv) | 第二层 13 残基：距离、Ala 扫描 ΔΔG |
+| [`tables/foldx_reference.csv`](tables/foldx_reference.csv) | FoldX 参考 ΔΔG（6 候选 + 2 锚点对照） |
+| [`tables/rosetta_reference.csv`](tables/rosetta_reference.csv) | Rosetta 晶体姿态 ΔΔG |
+| [`tables/funnel_summary.csv`](tables/funnel_summary.csv) | 逐层漏斗（L0–L5） |
+| [`figures/render_interface.pml`](figures/render_interface.pml) | PyMOL 一键出界面图 |
+| [`PPT_OUTLINE.md`](PPT_OUTLINE.md) | 9 页 PPT 提纲 |
+
+> 表是**粗筛参考值**，不是发表级定量结果；判读边界见 [`tables/README.md`](tables/README.md)。
+
+---
+
+## 6 · 边界
 
 - 本流水线只做**排除**，不做定量排序；FoldX 绝对值 ±1–2 kcal/mol，Rosetta 只比方向。
 - Rosetta 的**弛豫态**排序需要 BTL 共价残基（未完成的手工参数化）。

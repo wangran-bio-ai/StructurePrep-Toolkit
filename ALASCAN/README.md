@@ -30,6 +30,9 @@
 
 - **[PIPELINE.md](PIPELINE.md)**：五段流水线、四信号分类、逐层漏斗、已知坑与边界
 - **[notebooks/RUN.md](notebooks/RUN.md)**：v2 运行手册
+- **[tables/](tables/)**：界面距离、FoldX/Rosetta 参考 ΔΔG、漏斗汇总
+- **[figures/render_interface.pml](figures/render_interface.pml)**：PyMOL 一键出界面图
+- **[PPT_OUTLINE.md](PPT_OUTLINE.md)**：9 页 PPT 提纲
 
 > 修正版只做“粗筛/排除”，不用于定量排序；定量排序请走 MD（共价拓扑 + WT 对照 + 重复）。
 

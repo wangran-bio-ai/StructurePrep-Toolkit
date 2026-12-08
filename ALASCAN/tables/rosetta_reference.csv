@@ -1,0 +1,10 @@
+mutation,ddG_Rosetta,note
+WT,-8.738,crystal-pose no-relax baseline
+E284P,-2.25,
+E284K,0.11,divergent vs FoldX
+E284R,-0.14,
+S230V,-0.51,
+S230M,-0.93,
+S230P,-0.07,
+N265Q,-0.05,
+W282A,1.50,anchor control
