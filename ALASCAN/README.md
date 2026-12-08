@@ -23,6 +23,18 @@
 
 ---
 
+## v2 修正：共价配体（BTN-Lys）
+
+原三个 notebook 在**共价配体**上会给出不可用的 ΔΔG：16 原子 BTN 含伪 O11（距 Lys NZ 0.285 Å）、
+`BuildModel` 丢配体、小写突变码被 FoldX 当修饰残基。修正版见：
+
+- **[PIPELINE.md](PIPELINE.md)**：五段流水线、逐层漏斗结果、已知坑与边界
+- **[Foldx_verify_v2.ipynb](notebooks/Foldx_verify_v2.ipynb)**：15 原子 BTN、显式 `inject_btn`、C11–NZ 酰胺键检查
+
+> 修正版只做“粗筛/排除”，不用于定量排序；定量排序请走 MD（共价拓扑 + WT 对照 + 重复）。
+
+---
+
 ## 判读边界（写进论文前先读）
 
 1. **`pyfoldx` 的饱和扫描只能初筛**：它的 `mutate` 会丢 HETATM，配体从复合物里消失，ΔΔG 里少了配体那一份。要引用数值必须看第 2 步的 FoldX 复算（含 BTN）。
