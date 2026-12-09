@@ -21,8 +21,12 @@
 | 1 结构对账 | 从 Raw 取单拷贝（A + 肽 C + BTN D1） | LINK 存在；HETATM 15 原子；无伪 O11 | `complex_clean.pdb` |
 | 2 配体参数化 | 15 原子酰胺型 BTN → `BTN.json` / `BTN_amide.params` | FoldX Stability 含 BTN（nres 132） | 参数文件 |
 | 3 界面识别 | 第一层 ≤5 Å；第二层 5–8 Å | 位点数与人工核对一致 | 25 个残基 |
-| 4 FoldX 粗筛 | 第一层 12 × 19 AA；BuildModel → 回补 BTN → Stability | **C11–NZ 是否仍 ≈1.486 Å** | ΔΔG_bind / ΔΔG_protein |
+| 4 FoldX 粗筛 | **第一层 12 位点 × 19 AA 饱和扫描**（228 个突变）；BuildModel → 回补 BTN → Stability | **C11–NZ 是否仍 ≈1.486 Å** | ΔΔG_bind / ΔΔG_protein |
 | 5 Rosetta 复核 | 晶体姿态 `InterfaceAnalyzer`（no relax），只比方向 | 突变侧链–配体 ≥2.8 Å 才可评分 | dG_separated |
+
+> **筛查设计**：主筛是**饱和突变扫描（19 AA）**，目标是找 ΔΔG_bind < −0.5 的增强突变；
+> Ala 扫描（X→A）只是饱和表里的一列，用于识别“删掉会掉”的锚点/热点，不是主筛。
+> 第二层目前只做了 Ala 扫描（13 个），仅 N265 做了饱和；T278/W234 的饱和待补。
 
 ---
 
