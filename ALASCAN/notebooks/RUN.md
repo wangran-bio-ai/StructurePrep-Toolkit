@@ -140,10 +140,10 @@ XML：`MutateResidue` + `InterfaceAnalyzerMover(interface="A_CD", pack_input=0, 
 |---|---|---|
 | L0 | 第一层 12 位点 × 19 AA = 228 个饱和突变 | 228 |
 | L1 | 每位点取 ΔΔG_bind 最低且酰胺键完整的替换 | 12 个位点 |
-| L2 | 候选：ΔΔG_bind < −0.5 且 ΔΔG_protein < +0.5 | S230V、E284P、R280F、R279Y（D228N 边缘） |
-| L3 | 稳定性/构象：D228S、F285W 淘汰；E284P 的 Pro φ 待 ddg_monomer | S230V、E284P、R280F、R279Y |
-| L4 | Rosetta 方向 + MD 复核（R279Y/R280F 电荷→芳香） | E284P、S230V（+ R280F/R279Y） |
-| L5 | 送 MD | **WT + E284P、S230V**（R280F/R279Y 待 Rosetta） |
+| L2 | 候选：ΔΔG_bind < −0.5 且 ΔΔG_protein < +0.5 | S230V、E284P（R279Y/R280F 曾被 FoldX 提名） |
+| L3 | 稳定性/构象：D228S、F285W 淘汰；E284P 的 Pro φ 待 ddg_monomer | S230V、E284P |
+| L4 | Rosetta：R279Y +0.26（反号，删）、R280F −0.15（噪声，未确认） | E284P、S230V |
+| L5 | 送 MD | **WT + E284P、S230V** |
 
 ---
 

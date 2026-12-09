@@ -7,5 +7,7 @@ S230V,-0.51,crystal-pose rotamer clashes with BTN ring
 S230M,-0.93,crystal-pose rotamer clashes with BTN ring
 S230P,-0.07,
 N265Q,-0.05,
+R279Y,0.26,opposite to FoldX -0.83 -> divergence; drop
+R280F,-0.15,same sign as FoldX but only -0.15 (within noise); not confirmed
 S261E,22.70,"default rotamer clashes (OE-BTN 2.4 A); packed rotamer OE-BTN 3.2 A / OE-NZ 4.2 A -> rotamer-dependent"
 W282A,1.50,anchor control
