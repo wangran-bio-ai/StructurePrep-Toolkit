@@ -9,5 +9,9 @@ S230P,-0.07,
 N265Q,-0.05,
 R279Y,0.26,opposite to FoldX -0.83 -> divergence; drop
 R280F,-0.15,same sign as FoldX but only -0.15 (within noise); not confirmed
+L258W,0.00,no interface effect (L258 outside interface core); FoldX -1.09 not confirmed
+N265E,-0.22,weak; FoldX -1.57 -> mostly solvation/network, not direct interface energy
+T278M,0.00,no interface effect; FoldX -0.52 not confirmed
+S230V+R280F,-0.655,double mutant; Rosetta is additive (singles -0.51/-0.15); candidate-level only
 S261E,22.70,"default rotamer clashes (OE-BTN 2.4 A); packed rotamer OE-BTN 3.2 A / OE-NZ 4.2 A -> rotamer-dependent"
 W282A,1.50,anchor control
