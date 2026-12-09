@@ -1,13 +1,13 @@
-residue,wt,nearest_kbio_atom,d_kbio,subsite,role,note
-A228,D,BTN C4,4.99,BTN,edge,pins R280 via 2.72 A salt bridge
-A230,S,BTN C4,4.06,BTN,edge,only 4% open directions around CB; V/M side chains clash with BTN ring
-A259,H,Lys CE,3.29,Lys,aromatic/rigid,contacts Lys CE; valid substitutions (F/L/Q/M/Y/K) are neutral or worse
-A261,S,BTN C10 / Lys NZ,3.24,both,polar-tight,22% open directions; S261E clash-free rotamer OE-BTN 3.2 A / OE-NZ 4.2 A
-A262,Y,BTN C7,3.29,BTN,pi-pi,stacks BTN ring
-A279,R,BTN O3,4.08,BTN,charge,NH1-O3 4.08 A; pinned by N265 3.20 A
-A280,R,BTN N2,3.09,BTN,charge,pinned by D228 2.72 A; side chain 5.5-5.8 A from BTN
-A281,G,BTN O12,3.75,BTN,cavity,no enclosed cavity (9.3 A3); G281A ddG_protein +1.74
-A282,W,BTN O12 / Lys NZ,3.12,both,pi-pi,12 atoms within 5 A of BTN and 9 of Lys
-A283,G,BTN O12 / Lys NZ,3.67,both,cavity,no cavity; G283S clash (+4.23)
-A284,E,Lys CB,3.44,Lys,polar,salt-bridge network; phi=-96.7 deg
-A285,F,Lys CD,4.04,Lys,hydrophobic,Lys-side packing (not a BTN pi-pi anchor)
+residue,wt,nearest_kbio_atom,d_kbio,subsite,ala_ddg,ala_status,role,note
+A228,D,BTN C4,4.99,BTN,0.25,valid,edge,pins R280 via 2.72 A salt bridge
+A230,S,BTN C4,4.06,BTN,-0.32,valid,edge,only 4% open directions; V/M side chains clash with BTN ring
+A259,H,Lys CE,3.29,Lys,n/a,invalid,aromatic/rigid,Ala moves Lys12 (amide broken); valid substitutions (F/L/Q/M/Y/K) are neutral or worse
+A261,S,BTN C10 / Lys NZ,3.24,both,n/a,invalid,Ala breaks amide; S261E clash-free rotamer OE-BTN 3.2 A
+A262,Y,BTN C7,3.29,BTN,1.79,valid HOTSPOT,pi-pi,Ala weakens binding by +1.79; do not mutate
+A279,R,BTN O3,4.08,BTN,0.00,valid,charge,NH1-O3 4.08 A; pinned by N265 3.20 A
+A280,R,BTN N2,3.09,BTN,0.50,valid,charge,pinned by D228 2.72 A
+A281,G,BTN O12,3.75,BTN,0.31,valid,cavity,no enclosed cavity; G281A ddG_protein +1.73
+A282,W,BTN O12 / Lys NZ,3.12,both,n/a,invalid,pi-pi,Ala moves ligand (rmsd 0.37); FoldX underestimates pi-pi -> use structure, not Ala number
+A283,G,BTN O12 / Lys NZ,3.67,both,n/a,invalid,cavity,Ala moves ligand; G283S clash (+4.23)
+A284,E,Lys CB,3.44,Lys,-0.32,valid,polar,salt-bridge network; phi=-96.7 deg
+A285,F,Lys CD,4.04,Lys,n/a,invalid,hydrophobic,Ala moves ligand (rmsd 0.69); Lys-side packing
