@@ -138,12 +138,12 @@ XML：`MutateResidue` + `InterfaceAnalyzerMover(interface="A_CD", pack_input=0, 
 
 | 层 | 操作 | 剩余 |
 |---|---|---|
-| L0 | 第一层 12 + 第二层 13 | **25** |
-| L1 | 硬排除 W282/Y262（BTN π–π）、R279/R280（电荷锚）；H259/F285 归 Lys 亚位点结构残基 | 7：D228, S230, S261, G281, G283, E284 + N265 |
-| L2 | 排除 S230（4% 开放，V/M 撞环）、G281/G283（无空腔） | 4：D228, S261, E284 + N265 |
-| L3 | D228 淘汰；S261E rotamer 依赖（OE–BTN 3.2 Å） | 5：S261E、E284P/K/R、N265Q |
-| L4 | Rosetta 方向：E284K 分歧、E284R/N265Q 中性 | E284P、S261E |
-| L5 | 送 MD | **WT + E284P、S261E、N265Q** |
+| L0 | 第一层 12 位点 × 19 AA = 228 个饱和突变 | 228 |
+| L1 | 每位点取 ΔΔG_bind 最低且酰胺键完整的替换 | 12 个位点 |
+| L2 | 候选：ΔΔG_bind < −0.5 且 ΔΔG_protein < +0.5 | S230V、E284P、R280F、R279Y（D228N 边缘） |
+| L3 | 稳定性/构象：D228S、F285W 淘汰；E284P 的 Pro φ 待 ddg_monomer | S230V、E284P、R280F、R279Y |
+| L4 | Rosetta 方向 + MD 复核（R279Y/R280F 电荷→芳香） | E284P、S230V（+ R280F/R279Y） |
+| L5 | 送 MD | **WT + E284P、S230V**（R280F/R279Y 待 Rosetta） |
 
 ---
 
