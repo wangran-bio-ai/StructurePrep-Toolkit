@@ -2,7 +2,7 @@ position,wt,best_mutation,ddG_bind,ddG_protein,n_valid,n_below_minus_0.5,status
 228,D,DA228S,-2.07,2.88,19,1,stability fail (prot +2.88); D228N -0.85/+0.85 borderline
 230,S,SA230V,-0.93,0.11,18,6,candidate (best valid; 6 substitutions < -0.5); crystal-pose tension with BTN
 259,H,HA259F,0.00,-1.90,7,0,closed (no substitution < -0.5)
-261,S,SA261T,0.56,-1.22,1,0,FoldX cannot evaluate (amide breaks for 18/19); S261E is rotamer-dependent per Rosetta
+261,S,S261E (Rosetta rotamer) / S261T (FoldX only),n/a,n/a,1,0,FoldX breaks amide for 18/19; S261E rotamer-dependent (OE-BTN 3.2 A); S261T +0.56 is worse
 262,Y,YA262L,-0.20,0.33,15,0,closed (no substitution < -0.5)
 279,R,RA279Y,-0.83,-1.20,19,1,FoldX only; Rosetta +0.26 (divergent) -> drop
 280,R,RA280F,-1.23,-0.23,19,6,FoldX only; Rosetta -0.15 (within noise) -> not confirmed
