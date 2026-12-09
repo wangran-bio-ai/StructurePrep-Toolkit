@@ -1,13 +1,13 @@
-residue,wt,d_btn,d_lys,signal,note
-A228,D,4.99,10.80,edge,pins R280 via 2.72 A salt bridge
-A230,S,4.06,8.57,edge,only 4% open directions around CB; V/M side chains clash with BTN ring
-A259,H,5.35,3.29,polar/aromatic,contacts Lys CE 3.29 A; aromatic network
-A261,S,3.24,3.10,polar-tight,22% open directions; S261E clash-free rotamer OE-BTN 3.2 A / OE-NZ 4.2 A
-A262,Y,3.29,5.15,pi-pi,stacks BTN ring
-A279,R,3.74,9.72,charge,NH1-O3 4.08 A; pinned by N265 3.20 A
-A280,R,3.09,7.17,charge,pinned by D228 2.72 A; side chain 5.5-5.8 A from BTN
-A281,G,3.75,6.04,cavity,no enclosed cavity (9.3 A3); G281A ddG_protein +1.74
-A282,W,3.12,3.17,pi-pi,12 atoms within 5 A of BTN and 9 of Lys
-A283,G,3.67,3.93,cavity,no cavity; G283S clash (+4.23)
-A284,E,6.10,3.44,polar,salt-bridge network; phi=-96.7 deg
-A285,F,5.40,4.04,pi-pi/hydrophobic,contacts Lys CD 4.04 A
+residue,wt,nearest_kbio_atom,d_kbio,subsite,role,note
+A228,D,BTN C4,4.99,BTN,edge,pins R280 via 2.72 A salt bridge
+A230,S,BTN C4,4.06,BTN,edge,only 4% open directions around CB; V/M side chains clash with BTN ring
+A259,H,Lys CE,3.29,Lys,aromatic/rigid,contacts Lys CE; valid substitutions (F/L/Q/M/Y/K) are neutral or worse
+A261,S,BTN C10 / Lys NZ,3.24,both,polar-tight,22% open directions; S261E clash-free rotamer OE-BTN 3.2 A / OE-NZ 4.2 A
+A262,Y,BTN C7,3.29,BTN,pi-pi,stacks BTN ring
+A279,R,BTN O3,4.08,BTN,charge,NH1-O3 4.08 A; pinned by N265 3.20 A
+A280,R,BTN N2,3.09,BTN,charge,pinned by D228 2.72 A; side chain 5.5-5.8 A from BTN
+A281,G,BTN O12,3.75,BTN,cavity,no enclosed cavity (9.3 A3); G281A ddG_protein +1.74
+A282,W,BTN O12 / Lys NZ,3.12,both,pi-pi,12 atoms within 5 A of BTN and 9 of Lys
+A283,G,BTN O12 / Lys NZ,3.67,both,cavity,no cavity; G283S clash (+4.23)
+A284,E,Lys CB,3.44,Lys,polar,salt-bridge network; phi=-96.7 deg
+A285,F,Lys CD,4.04,Lys,hydrophobic,Lys-side packing (not a BTN pi-pi anchor)
